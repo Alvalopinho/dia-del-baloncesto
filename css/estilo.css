@@ -219,3 +219,21 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
 .cab-insc .resumen{position:relative;margin:10px 0 0;font-weight:800;font-size:16px;max-width:46ch}
 .cab-insc .resumen b{color:var(--amarillo)}
 .cab-insc + .inscripcion{padding-top:18px}
+
+/* Bande partenaires (haut de l'accueil) */
+.socios{background:var(--blanco);border-bottom:2px solid var(--linea)}
+.socios-fila{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;padding-top:10px;padding-bottom:10px}
+.socio{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.socio .eyebrow{color:var(--gris);font-size:9px;letter-spacing:.14em}
+.socio-logos{display:flex;align-items:center;gap:12px}
+.socio img{width:auto}
+.s-club{height:46px}
+.s-scorecast{height:20px;margin:13px 0}
+.s-ayto{height:46px}
+.s-promesas{height:48px}
+@media (min-width:760px){
+  .socios-fila{justify-content:center;gap:56px;padding-top:12px;padding-bottom:12px}
+  .socio .eyebrow{font-size:11px}
+  .s-club{height:64px}.s-scorecast{height:30px;margin:17px 0}.s-ayto{height:64px}.s-promesas{height:66px}
+  .socio-logos{gap:22px}
+}
