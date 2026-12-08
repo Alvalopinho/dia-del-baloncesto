@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Día del Baloncesto · Pedroche · 2 de enero de 2027</title>
-<meta name="description" content="Una mañana de baloncesto gratis para niños y niñas de 6 a 13 años del pueblo y del valle, con Juan Ignacio Romero. Sábado 2 de enero de 2027 en Pedroche. Inscripción obligatoria.">
+<meta name="description" content="Entrena con Juan Ignacio Romero, exjugador de la selección española y del Real Madrid. Mañana de baloncesto gratis para niños y niñas de 6 a 13 años, sábado 2 de enero de 2027 en Pedroche. Inscripción obligatoria.">
 <meta name="theme-color" content="#3B6E2F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +41,19 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
 .marca small{display:block;color:var(--amarillo);font-size:13px}
 .pastilla{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--blanco);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .titulo{margin-top:26px}
-.titulo .pre{display:block;font-family:var(--titulo);color:var(--amarillo);font-size:clamp(34px,9vw,58px);line-height:1;text-transform:uppercase}
-.titulo h1{font-size:clamp(64px,19vw,142px);line-height:.86;text-transform:uppercase;margin-top:4px;letter-spacing:-.01em}
-.lema{font-size:19px;font-weight:800;max-width:30ch;margin:18px 0 0}
-.fecha{display:flex;align-items:baseline;gap:14px;border-top:3px solid var(--amarillo);padding-top:14px;margin-top:22px;max-width:420px}
+.titulo{display:flex;flex-direction:column;align-items:flex-start}
+.titulo .pre{display:block;font-family:var(--titulo);color:var(--amarillo);font-size:clamp(26px,7vw,40px);line-height:1;text-transform:uppercase}
+.entrena{display:inline-block;margin-top:16px;background:var(--rojo);color:var(--blanco);font-family:var(--titulo);font-size:clamp(22px,6vw,30px);line-height:1;text-transform:uppercase;padding:8px 16px 10px;border-radius:6px;transform:rotate(-3deg);box-shadow:5px 5px 0 var(--tinta)}
+.titulo h1{font-size:clamp(50px,14.5vw,96px);line-height:.9;text-transform:uppercase;margin-top:16px;letter-spacing:-.01em}
+.lema{font-size:18px;font-weight:800;max-width:34ch;margin:14px 0 0;line-height:1.4}
+.clubes{font-size:13px;font-weight:900;letter-spacing:.06em;line-height:1.5;text-transform:uppercase;color:var(--amarillo);max-width:40ch;margin:8px 0 0}
+.clubes b{color:var(--blanco)}
+.fecha{display:flex;flex-direction:column;gap:4px;background:var(--amarillo);color:var(--tinta);border-radius:18px;padding:12px 18px 14px;box-shadow:6px 6px 0 var(--tinta);margin-top:24px;max-width:380px}
+.fecha .linea{display:flex;align-items:center;gap:14px}
 .fecha .dia{font-family:var(--titulo);font-size:64px;line-height:.9}
 .fecha .mes{font-family:var(--titulo);font-size:24px;text-transform:uppercase;line-height:1.05;display:block}
-.fecha .hora{color:var(--amarillo);font-weight:800;font-size:16px}
+.fecha .hora{font-weight:900;font-size:16px}
+.fecha .lugar{font-weight:900;font-size:15px;border-top:2px solid rgba(31,42,36,.25);padding-top:6px}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0 0}
 .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:999px;border:0;font-family:var(--titulo);font-size:20px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
 .boton-rojo{background:var(--rojo);color:var(--blanco);box-shadow:5px 5px 0 var(--tinta)}
@@ -59,16 +65,18 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
 .cierre-nota{font-size:14px;font-weight:800;opacity:.9;margin:10px 0 0}
 .figura{position:relative;margin-top:20px;display:flex;justify-content:flex-end;align-items:flex-end}
 .figura img{width:min(360px,82%);margin-right:-16px}
-.tarjeta-jir{position:absolute;left:0;bottom:22px;width:min(250px,62%);background:var(--rojo);padding:10px 14px;border-radius:4px;transform:rotate(-3deg);box-shadow:5px 5px 0 var(--tinta)}
-.tarjeta-jir .eyebrow{color:var(--amarillo);font-size:11px}
-.tarjeta-jir strong{display:block;font-family:var(--titulo);font-weight:400;font-size:21px;line-height:1.05}
-.tarjeta-jir span{display:block;font-size:13px;font-weight:800;line-height:1.3;margin-top:4px}
+.edad{position:absolute;z-index:2;left:4px;top:10px;width:138px;height:138px;border-radius:50%;background:var(--naranja);color:var(--tinta);border:4px solid var(--blanco);box-shadow:5px 5px 0 var(--tinta);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.edad small{font-weight:900;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.edad b{font-family:var(--titulo);font-weight:400;font-size:40px;line-height:1;margin-top:2px}
+.edad span{font-family:var(--titulo);font-size:20px;line-height:1;text-transform:uppercase}
 @media (min-width:860px){
   .portada .envoltura{grid-template-columns:1.15fr .85fr;padding-top:34px}
   .cabecera{grid-column:1 / -1}
   .figura{margin-top:0;align-self:end}
   .figura img{width:100%;max-width:430px}
-  .tarjeta-jir{left:-30px;bottom:60px}
+  .edad{left:auto;right:0;top:0;width:170px;height:170px}
+  .solo-movil{display:none}
+  .edad small{font-size:12px}.edad b{font-size:50px}.edad span{font-size:25px}
   .portada .contenido{padding-bottom:56px}
 }
 
@@ -230,22 +238,27 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
         </svg>
         <span>Pedroche<small>Enero 2027</small></span>
       </div>
-      <span class="pastilla">Gratis · 6–13 años</span>
+      <span class="pastilla">Gratis<span class="solo-movil"> · 6–13 años</span></span>
     </div>
 
     <div class="contenido">
       <div class="titulo">
-        <span class="pre">Día del</span>
-        <h1>Balon-<br>cesto</h1>
+        <span class="pre">Día del Baloncesto</span>
+        <span class="entrena">Entrena con</span>
+        <h1>Juan<br>Ignacio<br>Romero</h1>
       </div>
-      <p class="lema">Una mañana de baloncesto para los más jóvenes del pueblo y del valle.</p>
+      <p class="lema">Hijo de Pedroche, exjugador de la selección española finalista del Eurobasket 1999 y campeón de Europa con el Real Madrid en 1995.</p>
+      <p class="clubes"><b>Jugó en</b> Real Madrid ·&nbsp;Sevilla ·&nbsp;Lleida ·&nbsp;Tarragona ·&nbsp;Algeciras ·&nbsp;Melilla</p>
 
       <div class="fecha">
-        <span class="dia">2</span>
-        <div>
-          <span class="mes">Enero · sábado</span>
-          <span class="hora">10:30 acogida · 11:00 ¡a jugar!</span>
+        <div class="linea">
+          <span class="dia">2</span>
+          <div>
+            <span class="mes">Enero · sábado</span>
+            <span class="hora">10:30 acogida · 11:00 ¡a jugar!</span>
+          </div>
         </div>
+        <span class="lugar">Pabellón Juan Ignacio Romero, Pedroche</span>
       </div>
 
       <div class="acciones">
@@ -257,11 +270,7 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
 
     <div class="figura">
       <img src="img/juan-ignacio.png" alt="Ilustración de Juan Ignacio Romero con un balón de baloncesto" width="640" height="700">
-      <div class="tarjeta-jir">
-        <span class="eyebrow">Entrena con</span>
-        <strong>Juan Ignacio Romero</strong>
-        <span>Hijo de Pedroche. Campeón de Europa con el Real Madrid en 1995.</span>
-      </div>
+      <div class="edad"><small>Niños y niñas</small><b>6–13</b><span>años</span></div>
     </div>
   </div>
 </header>
@@ -303,10 +312,11 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
       <div>
         <span class="eyebrow">Entrena con</span>
         <h2 id="t-jir">Juan Ignacio Romero</h2>
-        <p>Hijo de Pedroche, exjugador del Real Madrid y campeón de Europa en 1995. Vuelve a su pueblo, al pabellón que lleva su nombre, para entrenar a los más jóvenes.</p>
+        <p>Hijo de Pedroche, exjugador de la selección española y del Real Madrid. Vuelve a su pueblo, al pabellón que lleva su nombre, para entrenar a los más jóvenes.</p>
         <ul>
-          <li>🏀 Real Madrid, de 1993 a 1996</li>
-          <li>🏆 Campeón de Europa en 1995</li>
+          <li>🇪🇸 Finalista del Eurobasket 1999 con la selección española</li>
+          <li>🏆 Campeón de Europa con el Real Madrid en 1995</li>
+          <li>🏀 Jugó en Real Madrid, Sevilla, Lleida, Tarragona, Algeciras y Melilla</li>
           <li>📍 Nacido en Pedroche</li>
         </ul>
       </div>
