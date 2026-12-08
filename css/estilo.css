@@ -98,6 +98,9 @@ section.bloque{padding:40px 0}
 .jir p{margin:10px 0 0;font-size:18px}
 .jir ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .jir li{background:rgba(0,0,0,.16);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px}
+.enlace-ficha{display:inline-block;margin-top:16px;color:var(--amarillo);font-weight:900;font-size:16px;text-underline-offset:4px}
+.enlace-ficha:hover{color:var(--blanco)}
+.enlace-ficha:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:4px}
 .jir img{width:180px;height:180px;object-fit:cover;object-position:center 12%;border-radius:50%;border:5px solid var(--amarillo);background:var(--verde);justify-self:center}
 @media (min-width:760px){.jir{grid-template-columns:220px 1fr;padding:32px}.jir img{width:210px;height:210px}}
 
