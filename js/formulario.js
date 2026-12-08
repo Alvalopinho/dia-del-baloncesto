@@ -10,6 +10,14 @@ if (modoPrueba) $('#modo-prueba').hidden = false;
 /* ---------- Niños (añadir / quitar) ---------- */
 function grupoDe(edad) { return edad <= 9 ? 'Grupo de 6 a 9 años' : 'Grupo de 10 a 13 años'; }
 
+// Age on the day of the event (2 January 2027) from a YYYY-MM-DD birth date.
+function edadEl2Enero(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return null;
+  const [y, mes, dia] = [+m[1], +m[2], +m[3]];
+  return 2027 - y - ((mes > 1 || (mes === 1 && dia > 2)) ? 1 : 0);
+}
+
 function renumerar() {
   const bloques = listaNinos.querySelectorAll('.nino');
   bloques.forEach((b, i) => {
@@ -26,9 +34,12 @@ function renumerar() {
 
 function anadirNino() {
   const nodo = tpl.content.firstElementChild.cloneNode(true);
-  const edad = nodo.querySelector('[data-k=edad]');
+  const nacimiento = nodo.querySelector('[data-k=nacimiento]');
   const grupo = nodo.querySelector('.grupo-auto');
-  edad.addEventListener('change', () => { grupo.textContent = edad.value ? '→ ' + grupoDe(+edad.value) : ''; });
+  nacimiento.addEventListener('change', () => {
+    const e = edadEl2Enero(nacimiento.value);
+    grupo.textContent = e >= 6 && e <= 13 ? `→ ${e} años el 2 de enero · ${grupoDe(e)}` : '';
+  });
   nodo.querySelector('.quitar').addEventListener('click', () => { nodo.remove(); renumerar(); });
   listaNinos.appendChild(nodo);
   renumerar();
@@ -57,13 +68,23 @@ function validar() {
     contenedor.classList.toggle('invalido', !ok);
     if (!ok && !primero) primero = contenedor;
   };
+  const largo = (el, min) => el.value.trim().length >= min;
   listaNinos.querySelectorAll('.nino').forEach(n => {
-    n.querySelectorAll('[required]').forEach(c => marcar(c.closest('.campo'), c.value.trim().length >= (c.tagName === 'SELECT' ? 1 : 3)));
+    const c = k => n.querySelector(`[data-k=${k}]`);
+    marcar(c('nombre').closest('.campo'), largo(c('nombre'), 2));
+    marcar(c('apellidos').closest('.campo'), largo(c('apellidos'), 2));
+    const e = edadEl2Enero(c('nacimiento').value);
+    marcar(c('nacimiento').closest('.campo'), e !== null && e >= 6 && e <= 13);
   });
-  marcar($('#padre-nombre').closest('.campo'), $('#padre-nombre').value.trim().length >= 3);
+  marcar($('#resp-relacion').closest('.campo'), !!$('#resp-relacion').value);
+  marcar($('#resp-nombre').closest('.campo'), largo($('#resp-nombre'), 2));
+  marcar($('#resp-apellidos').closest('.campo'), largo($('#resp-apellidos'), 2));
   marcar($('#telefono').closest('.campo'), telefonoValido($('#telefono').value));
+  marcar($('#direccion').closest('.campo'), largo($('#direccion'), 5));
+  marcar($('#cp').closest('.campo'), /^\d{5}$/.test($('#cp').value.trim()));
   marcar(selPueblo.closest('.campo'), !!selPueblo.value);
   if (selPueblo.value === 'otro') marcar($('#campo-otro'), $('#pueblo-otro').value.trim().length >= 2);
+  marcar($('#provincia').closest('.campo'), largo($('#provincia'), 2));
   marcar($('#check-autorizacion'), $('#autorizacion').checked);
   marcar($('#bloque-imagen'), !!form.querySelector('input[name=imagen]:checked'));
   marcar($('#check-privacidad'), $('#privacidad').checked);
@@ -84,12 +105,19 @@ function datos() {
   return {
     ninos: [...listaNinos.querySelectorAll('.nino')].map(n => ({
       nombre: n.querySelector('[data-k=nombre]').value.trim(),
-      edad: +n.querySelector('[data-k=edad]').value,
+      apellidos: n.querySelector('[data-k=apellidos]').value.trim(),
+      nacimiento: n.querySelector('[data-k=nacimiento]').value,
       alergias: n.querySelector('[data-k=alergias]').value.trim()
     })),
-    padreNombre: $('#padre-nombre').value.trim(),
+    relacion: $('#resp-relacion').value,
+    respNombre: $('#resp-nombre').value.trim(),
+    respApellidos: $('#resp-apellidos').value.trim(),
     telefono: $('#telefono').value.trim(),
-    pueblo: selPueblo.value === 'otro' ? $('#pueblo-otro').value.trim() : selPueblo.value,
+    otroResponsable: $('#otro-resp').value.trim(),
+    direccion: $('#direccion').value.trim(),
+    cp: $('#cp').value.trim(),
+    localidad: selPueblo.value === 'otro' ? $('#pueblo-otro').value.trim() : selPueblo.value,
+    provincia: $('#provincia').value.trim(),
     autorizacion: $('#autorizacion').checked,
     imagen: form.querySelector('input[name=imagen]:checked')?.value || '',
     privacidad: $('#privacidad').checked,
@@ -101,7 +129,10 @@ function simular(d) {
   // Modo prueba: imita la respuesta del servidor sin guardar nada.
   return new Promise(res => setTimeout(() => res({
     ok: true, demo: true,
-    resultados: d.ninos.map(n => ({ nombre: n.nombre, edad: n.edad, estado: 'Confirmada', grupo: n.edad <= 9 ? '6–9 años' : '10–13 años' }))
+    resultados: d.ninos.map(n => {
+      const edad = edadEl2Enero(n.nacimiento);
+      return { nombre: `${n.nombre} ${n.apellidos}`, edad, estado: 'Confirmada', grupo: edad <= 9 ? '6–9 años' : '10–13 años' };
+    })
   }), 600));
 }
 

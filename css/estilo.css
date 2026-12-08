@@ -120,16 +120,20 @@ legend{font-family:var(--titulo);font-size:22px;text-transform:uppercase;color:v
 .paso{border-top:2px solid var(--linea);padding-top:20px;margin-top:22px}
 .paso:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.campo[hidden]{display:none}
 .campo label,.campo .etiqueta{font-weight:900;font-size:15px}
 .campo .ayuda{font-size:13px;color:var(--gris);font-weight:700}
 input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-weight:700;font-size:17px;color:var(--tinta);background:var(--crema);border:2px solid #D9D2C7;border-radius:12px;padding:12px 14px;min-height:50px}
 textarea{min-height:76px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(59,110,47,.22);background:var(--blanco)}
 .invalido input,.invalido select,.invalido textarea{border-color:var(--rojo)}
+input[type=date]:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(59,110,47,.22)}
 .error-campo{color:var(--rojo);font-size:14px;font-weight:800;display:none}
 .invalido .error-campo{display:block}
 .fila{display:grid;gap:0 12px}
-@media (min-width:600px){.fila{grid-template-columns:2fr 1fr}}
+@media (min-width:600px){.fila{grid-template-columns:2fr 1fr}.fila-2{grid-template-columns:1fr 1fr}.fila-cp{grid-template-columns:1fr 2fr}}
+input[type=date]{width:100%;font:inherit;font-weight:700;font-size:17px;color:var(--tinta);background:var(--blanco);border:2px solid #D9D2C7;border-radius:12px;padding:10px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
+.campo-fecha input[type=date]{max-width:260px}
 .nino{position:relative;background:var(--crema);border:2px dashed #D9D2C7;border-radius:18px;padding:16px 14px 4px;margin-bottom:14px}
 .nino input[type=text],.nino select,.nino textarea{background:var(--blanco)}
 .nino-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}

@@ -75,11 +75,28 @@
 
         <!-- Paso 2: familia -->
         <fieldset class="paso">
-          <legend>2. Padre, madre o tutor</legend>
+          <legend>2. Madre, padre o tutor legal</legend>
           <div class="campo">
-            <label for="padre-nombre">Nombre y apellidos</label>
-            <input type="text" id="padre-nombre" name="padreNombre" autocomplete="name" required maxlength="80">
-            <span class="error-campo">Escribe tu nombre y apellidos.</span>
+            <label for="resp-relacion">Eres…</label>
+            <select id="resp-relacion" name="relacion" required>
+              <option value="">Elige una opción…</option>
+              <option>Madre</option>
+              <option>Padre</option>
+              <option>Tutor o tutora legal</option>
+            </select>
+            <span class="error-campo">Elige una opción.</span>
+          </div>
+          <div class="fila fila-2">
+            <div class="campo">
+              <label for="resp-nombre">Nombre</label>
+              <input type="text" id="resp-nombre" name="respNombre" autocomplete="given-name" required maxlength="40">
+              <span class="error-campo">Escribe tu nombre.</span>
+            </div>
+            <div class="campo">
+              <label for="resp-apellidos">Apellidos</label>
+              <input type="text" id="resp-apellidos" name="respApellidos" autocomplete="family-name" required maxlength="60">
+              <span class="error-campo">Escribe tus apellidos.</span>
+            </div>
           </div>
           <div class="campo">
             <label for="telefono">Teléfono móvil</label>
@@ -88,9 +105,29 @@
             <span class="error-campo">Escribe un teléfono de 9 cifras.</span>
           </div>
           <div class="campo">
-            <label for="pueblo">Pueblo</label>
+            <label for="otro-resp">Otro padre, madre o tutor <span style="font-weight:700;color:var(--gris)">(opcional)</span></label>
+            <input type="text" id="otro-resp" name="otroResponsable" maxlength="100" autocomplete="off" placeholder="Nombre y apellidos">
+          </div>
+        </fieldset>
+
+        <!-- Paso 3: dirección -->
+        <fieldset class="paso">
+          <legend>3. Dirección</legend>
+          <div class="campo">
+            <label for="direccion">Calle, número y piso</label>
+            <input type="text" id="direccion" name="direccion" autocomplete="street-address" required maxlength="120" placeholder="Calle Real 12, 1.º A">
+            <span class="error-campo">Escribe la dirección completa.</span>
+          </div>
+          <div class="fila fila-cp">
+            <div class="campo">
+              <label for="cp">Código postal</label>
+              <input type="text" id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required maxlength="5" placeholder="5 cifras">
+              <span class="error-campo">Escribe un código postal de 5 cifras.</span>
+            </div>
+          <div class="campo">
+            <label for="pueblo">Localidad</label>
             <select id="pueblo" name="pueblo" required>
-              <option value="">Elige un pueblo…</option>
+              <option value="">Elige la localidad…</option>
               <option>Pedroche</option>
               <option>Alcaracejos</option>
               <option>Añora</option>
@@ -108,20 +145,26 @@
               <option>Villanueva de Córdoba</option>
               <option>Villanueva del Duque</option>
               <option>Villaralto</option>
-              <option value="otro">Otro pueblo…</option>
+              <option value="otro">Otra localidad…</option>
             </select>
-            <span class="error-campo">Elige un pueblo.</span>
+            <span class="error-campo">Elige la localidad.</span>
+          </div>
           </div>
           <div class="campo" id="campo-otro" hidden>
-            <label for="pueblo-otro">¿Qué pueblo?</label>
-            <input type="text" id="pueblo-otro" name="puebloOtro" maxlength="60">
-            <span class="error-campo">Escribe el nombre del pueblo.</span>
+            <label for="pueblo-otro">¿Qué localidad?</label>
+            <input type="text" id="pueblo-otro" name="puebloOtro" autocomplete="address-level2" maxlength="60">
+            <span class="error-campo">Escribe el nombre de la localidad.</span>
+          </div>
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <input type="text" id="provincia" name="provincia" autocomplete="address-level1" required maxlength="40" value="Córdoba">
+            <span class="error-campo">Escribe la provincia.</span>
           </div>
         </fieldset>
 
         <!-- Paso 3: autorizaciones -->
         <fieldset class="paso">
-          <legend>3. Autorizaciones</legend>
+          <legend>4. Autorizaciones</legend>
 
           <label class="check" id="check-autorizacion">
             <input type="checkbox" name="autorizacion" id="autorizacion" required>
@@ -171,21 +214,22 @@
 <template id="tpl-nino">
   <div class="nino">
     <div class="nino-cab"><strong>Niño o niña <span class="num">1</span></strong><button type="button" class="quitar">Quitar</button></div>
-    <div class="fila">
+    <div class="fila fila-2">
       <div class="campo">
-        <label>Nombre y apellidos</label>
-        <input type="text" data-k="nombre" required maxlength="80" autocomplete="off">
-        <span class="error-campo">Escribe su nombre y apellidos.</span>
+        <label>Nombre</label>
+        <input type="text" data-k="nombre" required maxlength="40" autocomplete="off">
+        <span class="error-campo">Escribe su nombre.</span>
       </div>
       <div class="campo">
-        <label>Edad el 2 de enero</label>
-        <select data-k="edad" required>
-          <option value="">Edad…</option>
-          <option>6</option><option>7</option><option>8</option><option>9</option>
-          <option>10</option><option>11</option><option>12</option><option>13</option>
-        </select>
-        <span class="error-campo">Elige su edad.</span>
+        <label>Apellidos</label>
+        <input type="text" data-k="apellidos" required maxlength="60" autocomplete="off">
+        <span class="error-campo">Escribe sus apellidos.</span>
       </div>
+    </div>
+    <div class="campo campo-fecha">
+      <label>Fecha de nacimiento</label>
+      <input type="date" data-k="nacimiento" required min="2013-01-03" max="2021-01-02">
+      <span class="error-campo">Indica su fecha de nacimiento. La jornada es para niños y niñas de 6 a 13 años el 2 de enero.</span>
     </div>
     <p class="grupo-auto" aria-live="polite"></p>
     <div class="campo">
@@ -227,7 +271,7 @@
           <dt>Responsable</dt>
           <dd>Pedroche Club Deportivo, <mark class="todo">[NIF]</mark>, <mark class="todo">[DIRECCIÓN]</mark>. Contacto: <mark class="todo">[EMAIL]</mark>.</dd>
           <dt>Qué datos</dt>
-          <dd>Nombre y edad de cada niño, pueblo, nombre y teléfono del padre, madre o tutor, alergias u observaciones de salud que nos indiquéis, y vuestra respuesta sobre fotos y vídeos.</dd>
+          <dd>Nombre, apellidos y fecha de nacimiento de cada niño; nombre, apellidos y teléfono de la madre, el padre o el tutor legal (y, si lo indicáis, el nombre de otro progenitor o tutor); dirección completa; alergias u observaciones de salud que nos indiquéis, y vuestra respuesta sobre fotos y vídeos.</dd>
           <dt>Para qué</dt>
           <dd>Gestionar las plazas y la lista de espera, organizar los grupos, cuidar de la seguridad de los niños durante la jornada y avisaros si hay algún cambio. Nada más: no se usan para publicidad.</dd>
           <dt>Base legal</dt>
