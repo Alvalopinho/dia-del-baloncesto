@@ -73,13 +73,13 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
 @media (min-width:860px){
   .portada .envoltura{grid-template-columns:1.15fr .85fr;padding-top:34px}
   .cabecera{grid-column:1 / -1}
-  .figura{margin-top:0;align-self:end}
-  .figura img{width:100%;max-width:430px}
+  .figura{position:static;margin-top:0;align-self:end}
+  .figura img{flex:none;width:min(600px,145%);max-width:none;margin-right:-22%}
   .portada .torre{left:max(-120px,calc(50% - 680px));top:70px;width:620px}
-  .cancha{width:600px;height:600px;right:-220px;bottom:60px}
-  .edad{left:auto;right:0;top:0;width:170px;height:170px}
+  .cancha{width:640px;height:640px;right:-240px;bottom:40px}
+  .edad{left:auto;right:16px;top:96px;width:190px;height:190px}
   .solo-movil{display:none}
-  .edad small{font-size:12px}.edad b{font-size:50px}.edad span{font-size:25px}
+  .edad small{font-size:13px}.edad b{font-size:56px}.edad span{font-size:28px}
   .portada .contenido{padding-bottom:56px}
 }
 
