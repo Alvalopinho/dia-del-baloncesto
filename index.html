@@ -34,7 +34,8 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
 
 /* Portada */
 .portada{position:relative;overflow:hidden;background:var(--verde);color:var(--blanco)}
-.portada .torre{position:absolute;left:-120px;top:40px;width:520px;opacity:.13;pointer-events:none}
+.portada .torre{position:absolute;left:-120px;top:40px;width:520px;opacity:.14;pointer-events:none}
+.cancha{position:absolute;z-index:0;width:400px;height:400px;right:-150px;bottom:30px;pointer-events:none}
 .portada .envoltura{position:relative;display:grid;grid-template-columns:1fr;gap:0;padding-top:22px}
 .cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .marca{display:flex;align-items:center;gap:12px;font-weight:900;font-size:13px;letter-spacing:.18em;text-transform:uppercase;line-height:1.3}
@@ -64,7 +65,7 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
 .plazas[hidden]{display:none}
 .cierre-nota{font-size:14px;font-weight:800;opacity:.9;margin:10px 0 0}
 .figura{position:relative;margin-top:20px;display:flex;justify-content:flex-end;align-items:flex-end}
-.figura img{width:min(360px,82%);margin-right:-16px}
+.figura img{position:relative;z-index:1;width:min(360px,82%);height:auto;margin-right:-16px}
 .edad{position:absolute;z-index:2;left:4px;top:10px;width:138px;height:138px;border-radius:50%;background:var(--naranja);color:var(--tinta);border:4px solid var(--blanco);box-shadow:5px 5px 0 var(--tinta);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .edad small{font-weight:900;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .edad b{font-family:var(--titulo);font-weight:400;font-size:40px;line-height:1;margin-top:2px}
@@ -74,6 +75,8 @@ mark.todo{background:#FFF1A8;color:var(--tinta);padding:0 4px;border-radius:4px;
   .cabecera{grid-column:1 / -1}
   .figura{margin-top:0;align-self:end}
   .figura img{width:100%;max-width:430px}
+  .portada .torre{left:max(-120px,calc(50% - 680px));top:70px;width:620px}
+  .cancha{width:600px;height:600px;right:-220px;bottom:60px}
   .edad{left:auto;right:0;top:0;width:170px;height:170px}
   .solo-movil{display:none}
   .edad small{font-size:12px}.edad b{font-size:50px}.edad span{font-size:25px}
@@ -269,7 +272,8 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
     </div>
 
     <div class="figura">
-      <img src="img/juan-ignacio.png" alt="Ilustración de Juan Ignacio Romero con un balón de baloncesto" width="640" height="700">
+      <svg class="cancha" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="290" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="5"/><circle cx="300" cy="300" r="150" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="5"/></svg>
+      <img src="img/juan-ignacio.png" alt="Ilustración de Juan Ignacio Romero con un balón de baloncesto" width="584" height="640">
       <div class="edad"><small>Niños y niñas</small><b>6–13</b><span>años</span></div>
     </div>
   </div>
