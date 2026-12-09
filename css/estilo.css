@@ -198,6 +198,12 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
 .logo-club{height:88px;width:auto}
 @media (min-width:760px){.logos{grid-template-columns:auto 1fr 2fr}}
 .organiza{margin:26px 0 0;padding-top:18px;border-top:2px solid var(--linea);font-size:15px;color:var(--gris)}
+.redes{margin:10px 0 0}
+.enlace-ig{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--tinta);font-weight:800;font-size:16px;text-decoration:none}
+.enlace-ig strong{font-weight:900;color:var(--verde);text-decoration:underline;text-underline-offset:4px}
+.enlace-ig svg{flex:none;color:var(--rojo)}
+.enlace-ig:hover strong{color:var(--verde-osc)}
+.enlace-ig:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}
 .rgpd{margin-top:18px;background:var(--crema);border-radius:16px}
 .rgpd summary{cursor:pointer;padding:14px 16px;font-weight:900}
 .rgpd div{padding:0 16px 16px;font-size:14px;color:#3A453E}
