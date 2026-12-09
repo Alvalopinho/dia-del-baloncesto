@@ -1,0 +1,30 @@
+# Sends the site to the OVH hosting every time main changes.
+# Needs three repository secrets: OVH_HOST, OVH_USER, OVH_PASSWORD.
+name: Deploy to OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the SFTP library
+        run: pip install --quiet "paramiko>=3,<6"
+      - name: Upload the site
+        env:
+          OVH_HOST: ${{ secrets.OVH_HOST }}
+          OVH_USER: ${{ secrets.OVH_USER }}
+          OVH_PASSWORD: ${{ secrets.OVH_PASSWORD }}
+        run: python3 .github/deploy_ovh.py
