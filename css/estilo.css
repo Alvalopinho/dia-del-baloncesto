@@ -103,6 +103,20 @@ section.bloque{padding:40px 0}
 .enlace-ficha:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:4px}
 .jir img{width:180px;height:180px;object-fit:cover;object-position:center 12%;border-radius:50%;border:5px solid var(--amarillo);background:var(--verde);justify-self:center}
 @media (min-width:760px){.jir{grid-template-columns:220px 1fr;padding:32px}.jir img{width:210px;height:210px}}
+/* Photo gallery inside the red card: swipeable strip on phones, five columns on wide screens. */
+.galeria{min-width:0}
+.galeria .eyebrow{display:block;margin-bottom:10px}
+.fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding-left:20px}
+.fotos:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:8px}
+.fotos figure{flex:0 0 44%;max-width:190px;margin:0;scroll-snap-align:start}
+.jir .fotos img{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;object-position:center;border-radius:12px;border:3px solid var(--blanco);background:rgba(0,0,0,.16)}
+.fotos figcaption{margin-top:6px;font-weight:800;font-size:13px;line-height:1.25}
+@media (min-width:760px){
+  .galeria{grid-column:1 / -1}
+  .fotos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;overflow:visible;margin:0;padding:0}
+  .fotos figure{max-width:none}
+  .fotos figcaption{font-size:14px}
+}
 
 /* Padres */
 .padres{display:grid;gap:12px;margin-top:22px}
