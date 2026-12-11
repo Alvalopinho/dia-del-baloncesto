@@ -116,9 +116,9 @@ section.bloque{padding:40px 0}
 .jir .fotos .ancha img{aspect-ratio:3/2;object-position:center 35%}
 @media (min-width:760px){
   .galeria{grid-column:1 / -1}
-  .fotos{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;overflow:visible;margin:0;padding:0}
+  .fotos{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;overflow:visible;margin:0;padding:0}
   .fotos figure{max-width:none;grid-column:span 2}
-  .fotos figure.ancha{max-width:none;grid-column:span 5;order:-1}
+  .fotos figure.ancha{max-width:none;grid-column:span 6;order:-1}
   .jir .fotos .ancha img{aspect-ratio:16/9}
   .fotos figcaption{font-size:14px}
 }
