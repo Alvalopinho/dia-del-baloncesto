@@ -111,10 +111,15 @@ section.bloque{padding:40px 0}
 .fotos figure{flex:0 0 44%;max-width:190px;margin:0;scroll-snap-align:start}
 .jir .fotos img{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;object-position:center;border-radius:12px;border:3px solid var(--blanco);background:rgba(0,0,0,.16)}
 .fotos figcaption{margin-top:6px;font-weight:800;font-size:13px;line-height:1.25}
+/* Team photos are landscape: same height as the portraits in the strip. */
+.fotos figure.ancha{flex-basis:92.4%;max-width:399px}
+.jir .fotos .ancha img{aspect-ratio:3/2;object-position:center 35%}
 @media (min-width:760px){
   .galeria{grid-column:1 / -1}
-  .fotos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;overflow:visible;margin:0;padding:0}
-  .fotos figure{max-width:none}
+  .fotos{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;overflow:visible;margin:0;padding:0}
+  .fotos figure{max-width:none;grid-column:span 2}
+  .fotos figure.ancha{max-width:none;grid-column:span 5;order:-1}
+  .jir .fotos .ancha img{aspect-ratio:16/9}
   .fotos figcaption{font-size:14px}
 }
 
