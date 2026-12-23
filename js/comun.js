@@ -12,9 +12,12 @@ if (new Date() > CIERRE) marcarCerrado();
 
 function pintarPlazas(info) {
   if (!info || typeof info.libres !== 'number') return;
-  const txt = info.libres > 0
-    ? (info.libres === 1 ? '¡Queda 1 plaza!' : `Quedan ${info.libres} plazas`)
-    : 'Plazas completas · lista de espera abierta';
+  // Once registrations are closed, never advertise free places or an open waiting list.
+  const cerrado = new Date() > CIERRE || info.abierto === false;
+  const txt = cerrado ? 'Plazas completas'
+    : info.libres > 0
+      ? (info.libres === 1 ? '¡Queda 1 plaza!' : `Quedan ${info.libres} plazas`)
+      : 'Plazas completas · lista de espera abierta';
   document.querySelectorAll('[data-plazas]').forEach(el => { el.textContent = txt; el.hidden = false; });
   if (info.abierto === false) marcarCerrado();
 }

@@ -236,6 +236,9 @@ footer{background:var(--blanco);border-top:6px solid var(--amarillo);padding:32p
 .llamada{background:var(--verde);color:var(--blanco);padding:44px 0 52px}
 .llamada h2{color:var(--amarillo);font-size:clamp(30px,7vw,44px);text-transform:uppercase}
 .llamada .sub{color:var(--blanco);opacity:.92}
+/* Links on the green band: the default green link colour would be invisible. */
+.llamada .sub a{color:var(--amarillo)}
+.llamada .sub + .sub{margin-top:12px}
 .llamada .acciones{margin-top:22px}
 
 /* Cabecera de la página de inscripción */
